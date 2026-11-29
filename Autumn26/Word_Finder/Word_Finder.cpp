@@ -72,6 +72,7 @@ int in_vector(const std::vector<std::string> in, std::string word) {
     return -1;
 }
 
+//Replaces values in grid with another 
 void replace_word(std::vector<std::string>& grid, std::string word, int row, int column, int starting_index) {
     if (!(row == -1)) {
         for(int i=0;i<word.size();i++) {
