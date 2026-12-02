@@ -112,16 +112,16 @@ void get_col(int c, const std::vector<int>& in, std::vector<int>& out){
 // subs: 3; in: 1 2 3 4 4 1 2 76 4 4 4 1 9 4 1 -7 | out: 4 1 1 -7
 // note that this function must (meaningfully) use function twod_to_oned
 void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
-    int length = sqrt(in.size()), top_left_index, bottom_left_index, srow, scolumn, size;
+    int length = sqrt(in.size()), top_left_index, srow, scolumn, size;
     size = sqrt(length);
     srow = (subs / size) * size;
     scolumn = (subs % size) * size;    
-    top_left_index = twod_to_oned(srow,scolumn,length);
-    bottom_left_index = twod_to_oned(srow+1,scolumn,length);
-    out.push_back(in[top_left_index]);
-    out.push_back(in[top_left_index+1]);
-    out.push_back(in[bottom_left_index]);
-    out.push_back(in[bottom_left_index+1]);
+    
+    for (int i=0;i<size;i++) {
+        for (int j=0;j<size;j++) {
+            out.push_back(in[twod_to_oned(srow+i,scolumn+j,length)]);
+        }
+    }
 
 }
 
