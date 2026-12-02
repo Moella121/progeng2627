@@ -23,12 +23,6 @@
 
 //ENDPLAN
 
-std::string char_to_string(char s) {
-    std::string out;
-    out.push_back(s);
-    return out;
-}
-
 //Function to obtain the column of a vector (the grid) as a string
 std::string get_column (const std::vector<std::string>& in, int index) {
     std::string column;
